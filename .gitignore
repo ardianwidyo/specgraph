@@ -1,0 +1,13 @@
+.specgraph/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+specgraph.html
+.env
+.DS_Store
