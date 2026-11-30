@@ -2,7 +2,7 @@
 
 Deadline: **Fri 11 Dec 2026, 18:00 PST** (Sat 12 Dec 09:00 WIB).
 
-- [ ] Public GitHub repo, open-source license (MIT ✓)
+- [x] Public GitHub repo, open-source license (MIT ✓)
 - [x] GitHub topic `relate` (required) and `relate-neo4j-hackathon` (recommended), kept until 17 Dec
 - [ ] All work started on/after 11 Nov 2026; any reused code disclosed
 - [ ] Title + description: what it does, why it is useful, who benefits
