@@ -1,0 +1,73 @@
+name: PR report
+
+# FR-010: comment the gaps and the impact of the changed files on a pull request.
+# Deliberately `pull_request`, never `pull_request_target`: the report job runs code
+# from the pull request, so it only gets a read token. The comment job holds the
+# write token and runs no repository code.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-report-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  report:
+    name: build report (FR-010)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # needed for the diff against the base and for commit links
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e .
+      - run: specgraph ingest . --exclude examples
+      - name: List changed files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: git diff --name-only --no-renames -z "$BASE_SHA...HEAD" > "$RUNNER_TEMP/changed.txt"
+      - run: python -m specgraph.pr_comment --changed "$RUNNER_TEMP/changed.txt" --out "$RUNNER_TEMP/report.md"
+      - name: Show the report in the job summary
+        run: cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: specgraph-report
+          path: ${{ runner.temp }}/report.md
+          if-no-files-found: error
+
+  comment:
+    name: post comment
+    needs: report
+    # Forks and Dependabot get a read-only token; their report stays in the job summary.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: specgraph-report
+      - name: Create or update the report comment
+        shell: bash # adds pipefail, so a failed lookup cannot post a duplicate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          ids=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- specgraph-report -->"))) | .id')
+          id=${ids%%$'\n'*}
+          if [ -n "$id" ]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@report.md --silent
+          else
+            gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" -F body=@report.md --silent
+          fi
