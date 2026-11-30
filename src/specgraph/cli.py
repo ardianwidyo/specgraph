@@ -41,6 +41,13 @@ def bar(pct: int, width: int = 20) -> str:
     return "█" * filled + "░" * (width - filled)
 
 
+def use_utf8_output() -> None:
+    """Keep exit codes meaningful where the default encoding cannot print ✓ or █ (Windows pipes)."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+
+
 # ---------- commands ----------
 
 def cmd_ingest(a, store: Store) -> int:
@@ -164,7 +171,7 @@ def cmd_release(a, store: Store) -> int:
 
 
 def cmd_check(a, store: Store) -> int:
-    """CI gate: fail when coverage drops below thresholds."""
+    """CI gate: fail when coverage drops below thresholds. Implements FR-010."""
     rows = queries.status(store, a.feature)
     failed = [
         r for r in rows
@@ -329,6 +336,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    use_utf8_output()
     argv = list(sys.argv[1:] if argv is None else argv)
     # Accept --json anywhere on the line (agents tend to append it).
     as_json = "--json" in argv

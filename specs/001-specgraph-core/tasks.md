@@ -21,7 +21,7 @@
 - [x] T011 [P] [US1] Demo project with planted gaps in examples/todo-api/specs/001-todo-api/spec.md
 - [x] T012 [US1] Parser and graph tests in tests/test_parsers.py and tests/test_graph.py (FR-001, FR-002, FR-003)
 - [x] T013 [US1] Test for git commit linking in tests/test_git.py (FR-009)
-- [ ] T014 [US1] CI workflow running pytest and specgraph check in .github/workflows/ci.yml (FR-010)
+- [x] T014 [US1] CI workflow running pytest and specgraph check in .github/workflows/ci.yml (FR-010)
 
 ## Phase 3: User Story 2 - Know the blast radius (Priority: P1)
 
