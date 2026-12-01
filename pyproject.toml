@@ -17,6 +17,11 @@ dependencies = [
 
 [project.optional-dependencies]
 viz = ["neo4j-viz>=0.4"]
+ts = [
+  "tree-sitter>=0.23",
+  "tree-sitter-javascript>=0.23",
+  "tree-sitter-typescript>=0.23",
+]
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [project.scripts]

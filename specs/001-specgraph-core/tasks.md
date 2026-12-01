@@ -27,7 +27,7 @@
 
 - [x] T015 [US2] impact and trace queries in src/specgraph/queries.py (FR-004)
 - [x] T016 [US2] GitHub Action that comments gaps and impact of changed files on a PR in .github/workflows/pr-comment.yml (FR-010), depends on T014
-- [ ] T017 [P] [US2] Tree-sitter parsing for TypeScript/JavaScript functions and calls in src/specgraph/parsers/code.py (FR-002)
+- [x] T017 [P] [US2] Tree-sitter parsing for TypeScript/JavaScript functions and calls in src/specgraph/parsers/code.py (FR-002)
 
 ## Phase 4: User Story 3 - Several agents share one plan (Priority: P2)
 
