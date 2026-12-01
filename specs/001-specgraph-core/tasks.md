@@ -38,8 +38,8 @@
 ## Phase 5: User Story 4 - Agents use it without being told (Priority: P2)
 
 - [x] T021 [US4] Agent skill and init command in src/specgraph/skill/SKILL.md (FR-008)
-- [ ] T022 [US4] Verify MCP with `relate serve` from Claude Code and Antigravity; document config in docs/mcp.md (FR-008)
-- [ ] T023 [US4] Record an agent session using next → claim → impact → trace for the demo video in docs/DEMO-SCRIPT.md (FR-008)
+- [x] T022 [US4] Verify MCP with `relate serve` from Claude Code and Antigravity; document config in docs/mcp.md (FR-008)
+- [x] T023 [US4] Record an agent session using next → claim → impact → trace for the demo video in docs/DEMO-SCRIPT.md (FR-008)
 
 ## Phase 6: User Story 5 - Explore the graph visually (Priority: P3)
 

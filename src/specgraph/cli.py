@@ -234,20 +234,32 @@ def cmd_viz(a, store: Store) -> int:
 
 
 def cmd_mcp(a, store: Store | None) -> int:
-    """Expose the graph to any MCP client through Relate's own MCP server."""
+    """Expose the graph to any MCP client through Relate's own MCP server. Implements FR-008."""
     relate_bin = shutil.which("relate")
     cmd = ["relate", "serve", "--mcp", "stdio", "--database", a.db, "--read-only"]
     if not relate_bin:
-        print("The `relate` CLI is not installed. Install it with:\n"
-              "  curl -sSfL https://relatedb.ai/install.sh | bash\n"
-              "then add this MCP server to your agent:\n  " + " ".join(cmd), file=sys.stderr)
+        msg = {
+            "error": "the `relate` CLI is not installed",
+            "hint": "install with `curl -sSfL https://relatedb.ai/install.sh | bash`, then run: "
+            + " ".join(cmd),
+        }
+        emit(
+            msg,
+            a.json,
+            lambda m: print(
+                "The `relate` CLI is not installed. Install it with:\n"
+                "  curl -sSfL https://relatedb.ai/install.sh | bash\n"
+                "then add this MCP server to your agent:\n  " + " ".join(cmd),
+                file=sys.stderr,
+            ),
+        )
         return 2
     os.execvp(relate_bin, cmd)
     return 0  # unreachable
 
 
 def cmd_init(a, store: Store | None) -> int:
-    """Install the SpecGraph skill so coding agents call it on their own."""
+    """Install the SpecGraph skill so coding agents call it on their own. Implements FR-008."""
     skill = resources.files("specgraph").joinpath("skill/SKILL.md").read_text(encoding="utf-8")
     root = Path(a.path)
     written = []
@@ -269,9 +281,13 @@ def cmd_init(a, store: Store | None) -> int:
         with gi.open("a", encoding="utf-8") as fh:
             fh.write("\n.specgraph/\n")
         written.append(str(gi))
-    for w in written:
-        print(f"✓ wrote {w}")
-    print("Next: specgraph ingest && specgraph status")
+
+    def human(d):
+        for w in d["written"]:
+            print(f"✓ wrote {w}")
+        print("Next: specgraph ingest && specgraph status")
+
+    emit({"ok": True, "written": written}, a.json, human)
     return 0
 
 
