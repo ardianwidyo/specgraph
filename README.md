@@ -16,11 +16,28 @@ SpecGraph answers each one with a multi-hop graph query. It runs inside your rep
 with no server and no API key, and it ships a skill so your coding agent calls it
 on its own.
 
-```
-Story ◀─PART_OF─ Requirement ◀─IMPLEMENTS─ Task ─TOUCHES─▶ File ◀─DEFINED_IN─ Function ◀─CALLS─ Test
-                      ▲                      ▲                ▲                                 │
-                      └──────VERIFIES────────┼────────────────┼─────────────────────────────────┘
-                                   Commit ─COMPLETES      Commit ─CHANGED
+![SpecGraph terminal output and Relate traceability graph](docs/assets/specgraph-overview.svg)
+
+```mermaid
+flowchart LR
+  subgraph Inputs["Repository Artefacts"]
+    SK["specs/*/spec.md & tasks.md"]
+    Code["Python AST & TS/JS Tree-sitter"]
+    Git["git log"]
+  end
+  subgraph Core["SpecGraph (Single Relate File)"]
+    Parsers["Parsers (dataclasses)"]
+    Ingest["Single-Tx Ingest"]
+    DB[(".specgraph/graph.rl")]
+  end
+  subgraph Consumers["Humans, Agents & CI"]
+    CLI["CLI (--json) & suggest-links"]
+    Skill["Agent Skill & MCP (relate serve)"]
+    CI["CI Gate & PR Comment Action"]
+    WASM["Browser Explorer (Relate WASM)"]
+  end
+  SK & Code & Git --> Parsers --> Ingest --> DB
+  DB --> CLI & Skill & CI & WASM
 ```
 
 ## Try it in 2 minutes
@@ -85,11 +102,18 @@ The skill tells the agent to run, with `--json`:
 Every command accepts `--json` and returns `{"error": ..., "hint": ...}` when
 something is wrong, so the agent knows what to do next.
 
-**MCP:** any MCP client can query the graph directly through Relate's own server:
+**MCP:** any MCP client can query the graph directly through Relate's own server (see [`docs/mcp.md`](docs/mcp.md)):
 
 ```bash
 relate serve --mcp stdio --database .specgraph/graph.rl --read-only   # or: specgraph mcp
 ```
+
+## Browser Explorer (Relate WASM)
+
+Explore the demo graph or drop your own `.specgraph/graph.rl` directly in the browser with nothing to install:
+
+- **Live Demo (GitHub Pages):** `https://ardianwidyo.github.io/specgraph/`
+- **Local preview:** open [`web/index.html`](web/index.html) via any static server (`python -m http.server -d web 8080`).
 
 ### Linking conventions
 
@@ -116,16 +140,18 @@ that file; ambiguous ones get a warning, and `trace`/`claim` list the candidates
 | **Full-text index** | `specgraph find "csv"` searches the spec with no embedding key |
 | **Agent-ready results** | `--json` everywhere, with errors that explain the fix |
 | **MCP** | `relate serve --mcp` exposes the same graph to any agent |
-| **Viz** | `specgraph viz` renders an interactive HTML graph via `relate.viz` (`pip install 'specgraph[viz]'`) |
+| **Viz & WASM** | `specgraph viz` renders an interactive HTML graph via `relate.viz` (`pip install 'specgraph[viz]'`), and `web/index.html` runs `@relate/relate-wasm` in the browser |
 
 ## Commands
 
-`init`, `ingest`, `status`, `gaps`, `trace`, `impact`, `find`, `next`, `claim`,
+`init`, `ingest`, `status`, `gaps`, `trace`, `impact`, `find`, `suggest-links`, `next`, `claim`,
 `release`, `check` (CI gate), `query` (raw Cypher), `viz`, `mcp`. See
 [`specs/001-specgraph-core/contracts/cli.md`](specs/001-specgraph-core/contracts/cli.md).
 
 ```bash
 specgraph check --min-implemented 100 --min-verified 80   # non-zero exit when coverage drops
+specgraph suggest-links                                   # offline full-text Task -> Requirement suggestions
+specgraph release --expired-hours 24                      # expire stale agent claims
 specgraph query "MATCH (r:Requirement)<-[:VERIFIES]-(t) RETURN r.id AS req, count(t) AS tests"
 ```
 
@@ -155,11 +181,14 @@ Cypher; only `store.py` imports `relate`. See
 ## Hackathon disclosure
 
 Built for the **Relate by Neo4j Hackathon** (started on or after 11 Nov 2026).
-Relate capabilities used: embedded Python library, Cypher, transactions,
-full-text index, `relate.viz`, MCP server, agent skill install. Third-party
-tools: Python standard library, `neo4j-viz` (optional). AI tools: the project
-was developed with AI coding assistants (Claude, Google Antigravity) driven by
-the Spec Kit spec in this repo; all code was reviewed and tested by the author.
+Relate capabilities used: embedded Python library (`relate-db`), Cypher, transactions,
+full-text index, `relate.viz`, MCP server (`relate serve`), `@relate/relate-wasm`,
+and agent skill install. Third-party tools: Python standard library, optional
+`neo4j-viz` (`[viz]`), optional `tree-sitter` (`[ts]`), and optional OpenAI
+embeddings (`specgraph suggest-links --embeddings`, off by default, reads
+`OPENAI_API_KEY` from the environment). AI tools: the project was developed with
+AI coding assistants (Claude, Google Antigravity) driven by the Spec Kit spec in
+this repo; all code was reviewed and tested by the author.
 
 ## License
 

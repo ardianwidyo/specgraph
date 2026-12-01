@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-label="SpecGraph terminal and Relate graph preview">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#141b2d"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="920" height="380" rx="14" fill="url(#bg)"/>
+  <rect x="20" y="20" width="430" height="340" rx="10" fill="#161b22" stroke="#30363d" filter="url(#shadow)"/>
+  <circle cx="38" cy="38" r="5" fill="#f85149"/><circle cx="54" cy="38" r="5" fill="#d29922"/><circle cx="70" cy="38" r="5" fill="#3fb950"/>
+  <text x="90" y="42" fill="#8b949e" font-family="ui-monospace,Consolas,monospace" font-size="11">specgraph — examples/todo-api</text>
+
+  <g font-family="ui-monospace,Consolas,monospace" font-size="11.5">
+    <text x="36" y="72" fill="#58a6ff">$ specgraph status</text>
+    <text x="36" y="92" fill="#e6edf3">001-todo-api</text>
+    <text x="48" y="110" fill="#3fb950">implemented ████████████████░░░░ 4/5 (80%)</text>
+    <text x="48" y="128" fill="#58a6ff">verified    ████████░░░░░░░░░░░░ 2/5 (40%)</text>
+    <text x="48" y="146" fill="#8b949e">tasks done  6/8</text>
+
+    <text x="36" y="178" fill="#58a6ff">$ specgraph impact src/todo/validation.py</text>
+    <text x="36" y="198" fill="#d29922">affected functions (2):</text>
+    <text x="48" y="216" fill="#e6edf3">- src/todo/validation.py::validate_title</text>
+    <text x="48" y="234" fill="#e6edf3">- src/todo/store.py::TodoStore.create_todo</text>
+    <text x="36" y="256" fill="#a371f7">requirements (2):</text>
+    <text x="48" y="274" fill="#e6edf3">- 001-todo-api/FR-001  create todo (1-200 chars)</text>
+    <text x="48" y="292" fill="#e6edf3">- 001-todo-api/FR-002  reject blank title</text>
+    <text x="36" y="314" fill="#f778ba">tests to run (2):</text>
+    <text x="48" y="332" fill="#e6edf3">- tests/test_create.py::test_blank_title_is_rejected</text>
+    <text x="48" y="348" fill="#e6edf3">- tests/test_create.py::test_create_todo_appears_in_list</text>
+  </g>
+
+  <rect x="470" y="20" width="430" height="340" rx="10" fill="#161b22" stroke="#30363d" filter="url(#shadow)"/>
+  <text x="488" y="42" fill="#8b949e" font-family="ui-sans-serif,system-ui,sans-serif" font-size="12" font-weight="600">Relate Traceability Graph (.specgraph/graph.rl)</text>
+  <rect x="780" y="27" width="104" height="20" rx="10" fill="#1f6feb33" stroke="#58a6ff66"/>
+  <text x="794" y="41" fill="#58a6ff" font-family="ui-sans-serif,system-ui,sans-serif" font-size="10.5" font-weight="600">Relate WASM</text>
+
+  <g stroke="#3b4656" stroke-width="1.8">
+    <line x1="540" y1="105" x2="640" y2="105"/>
+    <line x1="640" y1="105" x2="755" y2="105"/>
+    <line x1="755" y1="105" x2="845" y2="165"/>
+    <line x1="640" y1="105" x2="640" y2="205"/>
+    <line x1="640" y1="205" x2="755" y2="205"/>
+    <line x1="755" y1="205" x2="845" y2="165"/>
+    <line x1="755" y1="205" x2="755" y2="295" stroke="#58a6ff" stroke-width="2.2"/>
+    <line x1="640" y1="105" x2="540" y2="295" stroke="#f778ba" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="540" y1="295" x2="755" y2="295" stroke="#3fb950" stroke-width="2"/>
+  </g>
+
+  <g font-family="ui-sans-serif,system-ui,sans-serif" font-size="11" fill="#e6edf3" text-anchor="middle">
+    <circle cx="540" cy="105" r="20" fill="#79c0ff" stroke="#0d1117" stroke-width="3"/>
+    <text x="540" y="109" fill="#0d1117" font-weight="700">US1</text>
+    <text x="540" y="139" fill="#8b949e" font-size="10">Story</text>
+
+    <circle cx="640" cy="105" r="22" fill="#58a6ff" stroke="#fff" stroke-width="2.5"/>
+    <text x="640" y="109" fill="#0d1117" font-weight="700">FR-002</text>
+    <text x="640" y="141" fill="#8b949e" font-size="10">Requirement</text>
+
+    <circle cx="755" cy="105" r="19" fill="#d29922" stroke="#0d1117" stroke-width="3"/>
+    <text x="755" y="109" fill="#0d1117" font-weight="700">T003</text>
+    <text x="755" y="138" fill="#8b949e" font-size="10">Task</text>
+
+    <circle cx="845" cy="165" r="18" fill="#8b949e" stroke="#0d1117" stroke-width="3"/>
+    <text x="845" y="169" fill="#0d1117" font-weight="700">.py</text>
+    <text x="845" y="196" fill="#8b949e" font-size="10">File</text>
+
+    <circle cx="640" cy="205" r="20" fill="#3fb950" stroke="#0d1117" stroke-width="3"/>
+    <text x="640" y="209" fill="#0d1117" font-weight="700">fn()</text>
+    <text x="640" y="238" fill="#8b949e" font-size="10">validate_title</text>
+
+    <circle cx="755" cy="205" r="20" fill="#3fb950" stroke="#0d1117" stroke-width="3"/>
+    <text x="755" y="209" fill="#0d1117" font-weight="700">fn()</text>
+    <text x="755" y="238" fill="#8b949e" font-size="10">create_todo</text>
+
+    <circle cx="540" cy="295" r="20" fill="#f778ba" stroke="#0d1117" stroke-width="3"/>
+    <text x="540" y="299" fill="#0d1117" font-weight="700">test</text>
+    <text x="540" y="328" fill="#8b949e" font-size="10">VERIFIES</text>
+
+    <circle cx="755" cy="295" r="20" fill="#ffa657" stroke="#0d1117" stroke-width="3"/>
+    <text x="755" y="299" fill="#0d1117" font-weight="700">git</text>
+    <text x="755" y="328" fill="#8b949e" font-size="10">Commit</text>
+  </g>
+</svg>

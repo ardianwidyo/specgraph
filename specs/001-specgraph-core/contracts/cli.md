@@ -12,6 +12,7 @@ Env: `SPECGRAPH_DB`, `SPECGRAPH_AGENT`.
 | `trace REQ` | one requirement | `{requirement, stories[], criteria[], tasks[], code[], tests[], commits[]}` or `{error, hint, candidates?}` | 0 / 1 |
 | `impact TARGET [--depth N]` | blast radius | `{target, functions[], affected_functions[], requirements[], stories[], tests_to_run[]}` | 0 |
 | `find TEXT [--limit N]` | keyword search | `[{kind, id, text, score}]` | 0 |
+| `suggest-links [--feature F] [--limit N] [--min-score F] [--embeddings]` | suggest missing Task→Req links | `{ok, mode, suggestions[{task, task_text, candidates[]}]}` or `{ok:false, error, hint}` | 0 / 1 |
 | `next [--feature F] [--limit N]` | startable tasks | `[{id, text, parallel, priority, requirements[]}]` | 0 |
 | `claim TASK [--agent NAME]` | atomic claim | `{ok, task, agent}` or `{ok:false, error, hint?, candidates?}` | 0 / 1 |
 | `release [TASK] [--agent NAME] [--expired-hours N]` | drop claim or expire stale claims | `{ok, released, tasks?, cutoff?}` | 0 / 1 |

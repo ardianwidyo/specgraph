@@ -12,7 +12,7 @@ from importlib import resources
 from pathlib import Path
 from typing import Any
 
-from specgraph import __version__, queries
+from specgraph import __version__, queries, suggest
 from specgraph.ingest import ingest
 from specgraph.store import DEFAULT_DB, GraphBusy, Store
 
@@ -143,6 +143,35 @@ def cmd_find(a, store: Store) -> int:
     rows = queries.find(store, a.text, a.limit)
     emit(rows, a.json, lambda r: table(r, ["kind", "id", "text"]))
     return 0
+
+
+def cmd_suggest_links(a, store: Store) -> int:
+    """Suggest missing Task -> Requirement links. Implements FR-013."""
+    res = suggest.suggest_links(
+        store,
+        feature=a.feature,
+        limit=a.limit,
+        min_score=a.min_score,
+        use_embeddings=a.embeddings,
+        model=a.model,
+    )
+
+    def human(d):
+        if not d.get("ok", True):
+            print(f"✗ {d['error']} — {d['hint']}", file=sys.stderr)
+            return
+        items = d.get("suggestions", [])
+        if not items:
+            print("No unlinked task suggestions found.")
+            return
+        print(f"Suggested Task → Requirement links (mode={d['mode']}):")
+        for item in items:
+            print(f"\n  {item['task']}: {item['task_text']}")
+            for c in item["candidates"]:
+                print(f"    → {c['requirement']} (score={c['score']}): {c['text']}")
+
+    emit(res, a.json, human)
+    return 0 if res.get("ok", True) else 1
 
 
 def cmd_next(a, store: Store) -> int:
@@ -335,6 +364,15 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("text")
     s.add_argument("--limit", type=int, default=10)
     s.set_defaults(fn=cmd_find, read_only=True)
+
+    s = sub.add_parser("suggest-links", help="suggest missing Task -> Requirement links")
+    s.add_argument("--feature")
+    s.add_argument("--limit", type=int, default=3)
+    s.add_argument("--min-score", type=float, default=0.1)
+    s.add_argument("--embeddings", action="store_true",
+                   help="use embeddings via OPENAI_API_KEY instead of offline full-text")
+    s.add_argument("--model", default="text-embedding-3-small")
+    s.set_defaults(fn=cmd_suggest_links, read_only=True)
 
     s = sub.add_parser("next", help="tasks an agent can start now")
     s.add_argument("--feature")

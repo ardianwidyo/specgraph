@@ -49,6 +49,6 @@
 
 ## Phase 7: Polish & Submission
 
-- [ ] T027 [P] suggest-links command using full-text similarity, optional embeddings with user key in src/specgraph/suggest.py (FR-013)
-- [ ] T028 README screenshots, GIF and architecture diagram in README.md
-- [ ] T029 Demo video ≤ 2 min, Devpost form, repo topics `relate` and `relate-neo4j-hackathon` in docs/SUBMISSION-CHECKLIST.md
+- [x] T027 [P] suggest-links command using full-text similarity, optional embeddings with user key in src/specgraph/suggest.py (FR-013)
+- [x] T028 README screenshots, GIF and architecture diagram in README.md
+- [x] T029 Demo video ≤ 2 min, Devpost form, repo topics `relate` and `relate-neo4j-hackathon` in docs/SUBMISSION-CHECKLIST.md
