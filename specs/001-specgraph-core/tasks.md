@@ -32,8 +32,8 @@
 ## Phase 4: User Story 3 - Several agents share one plan (Priority: P2)
 
 - [x] T018 [US3] next, claim, release in src/specgraph/queries.py (FR-005)
-- [ ] T019 [US3] Concurrency test with 6 processes claiming one task in tests/test_concurrency.py (FR-005)
-- [ ] T020 [US3] Claim expiry: release claims older than N hours in src/specgraph/queries.py (FR-005)
+- [x] T019 [US3] Concurrency test with 6 processes claiming one task in tests/test_concurrency.py (FR-005)
+- [x] T020 [US3] Claim expiry: release claims older than N hours in src/specgraph/queries.py (FR-005)
 
 ## Phase 5: User Story 4 - Agents use it without being told (Priority: P2)
 

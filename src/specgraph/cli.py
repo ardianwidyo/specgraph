@@ -165,6 +165,27 @@ def cmd_claim(a, store: Store) -> int:
 
 
 def cmd_release(a, store: Store) -> int:
+    """Release a claimed task, or expire claims older than N hours. Implements FR-005."""
+    if a.expired_hours is not None:
+        res = queries.expire_claims(store, a.expired_hours)
+        emit(
+            res,
+            a.json,
+            lambda r: print(
+                f"released {r['released']} expired claim(s)"
+                if r["ok"]
+                else f"✗ {r['error']} — {r['hint']}"
+            ),
+        )
+        return 0 if res["ok"] else 1
+    if not a.task:
+        msg = {
+            "ok": False,
+            "error": "missing task id",
+            "hint": "pass a task id (e.g. `specgraph release T001`) or `--expired-hours N`",
+        }
+        emit(msg, a.json, lambda m: print(f"✗ {m['error']} — {m['hint']}", file=sys.stderr))
+        return 1
     res = queries.release(store, a.task, a.agent)
     emit(res, a.json, lambda r: print(f"released {r['released']} claim(s)"))
     return 0
@@ -309,9 +330,11 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--agent", help="agent name (env SPECGRAPH_AGENT)")
     s.set_defaults(fn=cmd_claim)
 
-    s = sub.add_parser("release", help="release a claimed task")
-    s.add_argument("task")
+    s = sub.add_parser("release", help="release a claimed task or expire stale claims")
+    s.add_argument("task", nargs="?")
     s.add_argument("--agent")
+    s.add_argument("--expired-hours", type=float, default=None,
+                   help="release all claims older than N hours")
     s.set_defaults(fn=cmd_release)
 
     s = sub.add_parser("check", help="CI gate on coverage thresholds")

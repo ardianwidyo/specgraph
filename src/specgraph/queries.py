@@ -12,6 +12,7 @@ Two rules define coverage throughout:
 
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from specgraph.store import Store
@@ -281,3 +282,50 @@ def release(store: Store, task: str, agent: str | None = None) -> dict[str, Any]
             {"task": task, "agent": agent},
         )[0]["n"]
     return {"ok": n > 0, "released": n}
+
+
+def expire_claims(
+    store: Store,
+    older_than_hours: float,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Release claims older than ``older_than_hours`` hours. Implements FR-005."""
+    if older_than_hours < 0:
+        return {
+            "ok": False,
+            "error": "older_than_hours must be non-negative",
+            "hint": "pass a positive number of hours, e.g. --expired-hours 24",
+        }
+    ref_now = now or datetime.now(timezone.utc)
+    if ref_now.tzinfo is None:
+        ref_now = ref_now.replace(tzinfo=timezone.utc)
+    cutoff = ref_now - timedelta(hours=older_than_hours)
+
+    expired: list[dict[str, str]] = []
+    with store.transaction():
+        rows = store.run(
+            "MATCH (t:Task)-[c:CLAIMED_BY]->(a:Agent) "
+            "RETURN t.id AS task, a.name AS agent, c.at AS at"
+        )
+        for row in rows:
+            raw_at = row.get("at")
+            if not raw_at:
+                continue
+            try:
+                claimed_at = datetime.fromisoformat(str(raw_at))
+            except ValueError:
+                continue
+            if claimed_at.tzinfo is None:
+                claimed_at = claimed_at.replace(tzinfo=timezone.utc)
+            if claimed_at <= cutoff:
+                store.run(
+                    "MATCH (t:Task {id:$task})-[c:CLAIMED_BY]->(a:Agent {name:$agent}) DELETE c",
+                    {"task": row["task"], "agent": row["agent"]},
+                )
+                expired.append({"task": row["task"], "agent": row["agent"], "at": str(raw_at)})
+    return {
+        "ok": True,
+        "released": len(expired),
+        "tasks": expired,
+        "cutoff": cutoff.isoformat(timespec="seconds"),
+    }

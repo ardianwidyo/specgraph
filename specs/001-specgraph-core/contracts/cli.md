@@ -14,7 +14,7 @@ Env: `SPECGRAPH_DB`, `SPECGRAPH_AGENT`.
 | `find TEXT [--limit N]` | keyword search | `[{kind, id, text, score}]` | 0 |
 | `next [--feature F] [--limit N]` | startable tasks | `[{id, text, parallel, priority, requirements[]}]` | 0 |
 | `claim TASK [--agent NAME]` | atomic claim | `{ok, task, agent}` or `{ok:false, error, hint?, candidates?}` | 0 / 1 |
-| `release TASK [--agent NAME]` | drop claim | `{ok, released}` | 0 |
+| `release [TASK] [--agent NAME] [--expired-hours N]` | drop claim or expire stale claims | `{ok, released, tasks?, cutoff?}` | 0 / 1 |
 | `check [--min-implemented N] [--min-verified N]` | CI gate | `{ok, features[], failed[]}` | 0 / 1 |
 | `query CYPHER` | raw Cypher | rows | 0 |
 | `viz [--out FILE] [--cypher Q]` | HTML view | text | 0 / 2 |
