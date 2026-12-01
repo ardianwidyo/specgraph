@@ -1,0 +1,1007 @@
+{
+  "nodes": [
+    {
+      "label": "Criterion",
+      "id": "001-todo-api/SC-001",
+      "short_label": "SC-001",
+      "detail": "A new user can add their first todo in under 10 seconds (FR-001)",
+      "done": null,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": "001-todo-api"
+    },
+    {
+      "label": "Criterion",
+      "id": "001-todo-api/SC-002",
+      "short_label": "SC-002",
+      "detail": "100% of invalid titles are rejected with a message naming the rule (FR-002)",
+      "done": null,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": "001-todo-api"
+    },
+    {
+      "label": "Feature",
+      "id": "001-todo-api",
+      "short_label": "D:\\Source Code\\Personal\\hackathon\\specgraph\\examples\\todo-api\\specs\\001-todo-api",
+      "detail": "Todo API",
+      "done": null,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "Feature",
+      "id": "002-reminders",
+      "short_label": "D:\\Source Code\\Personal\\hackathon\\specgraph\\examples\\todo-api\\specs\\002-reminders",
+      "detail": "Reminders",
+      "done": null,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "File",
+      "id": "docs/usage.md",
+      "short_label": "docs/usage.md",
+      "detail": "docs/usage.md",
+      "done": null,
+      "is_test": null,
+      "exists": false,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "File",
+      "id": "src/todo/__init__.py",
+      "short_label": "src/todo/__init__.py",
+      "detail": "src/todo/__init__.py",
+      "done": null,
+      "is_test": false,
+      "exists": true,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "File",
+      "id": "src/todo/export.py",
+      "short_label": "src/todo/export.py",
+      "detail": "src/todo/export.py",
+      "done": null,
+      "is_test": false,
+      "exists": true,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "File",
+      "id": "src/todo/reminders.py",
+      "short_label": "src/todo/reminders.py",
+      "detail": "src/todo/reminders.py",
+      "done": null,
+      "is_test": null,
+      "exists": false,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "File",
+      "id": "src/todo/store.py",
+      "short_label": "src/todo/store.py",
+      "detail": "src/todo/store.py",
+      "done": null,
+      "is_test": false,
+      "exists": true,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "File",
+      "id": "src/todo/util.py",
+      "short_label": "src/todo/util.py",
+      "detail": "src/todo/util.py",
+      "done": null,
+      "is_test": false,
+      "exists": true,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "File",
+      "id": "src/todo/validation.py",
+      "short_label": "src/todo/validation.py",
+      "detail": "src/todo/validation.py",
+      "done": null,
+      "is_test": false,
+      "exists": true,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "File",
+      "id": "tests/conftest.py",
+      "short_label": "tests/conftest.py",
+      "detail": "tests/conftest.py",
+      "done": null,
+      "is_test": true,
+      "exists": true,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "File",
+      "id": "tests/test_create.py",
+      "short_label": "tests/test_create.py",
+      "detail": "tests/test_create.py",
+      "done": null,
+      "is_test": true,
+      "exists": true,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "File",
+      "id": "tests/test_export.py",
+      "short_label": "tests/test_export.py",
+      "detail": "tests/test_export.py",
+      "done": null,
+      "is_test": null,
+      "exists": false,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "Function",
+      "id": "src/todo/export.py::export_csv",
+      "short_label": "export_csv",
+      "detail": "export_csv",
+      "done": null,
+      "is_test": false,
+      "exists": null,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "Function",
+      "id": "src/todo/store.py::TodoStore.__init__",
+      "short_label": "__init__",
+      "detail": "TodoStore.__init__",
+      "done": null,
+      "is_test": false,
+      "exists": null,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "Function",
+      "id": "src/todo/store.py::TodoStore.all",
+      "short_label": "all",
+      "detail": "TodoStore.all",
+      "done": null,
+      "is_test": false,
+      "exists": null,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "Function",
+      "id": "src/todo/store.py::TodoStore.create_todo",
+      "short_label": "create_todo",
+      "detail": "TodoStore.create_todo",
+      "done": null,
+      "is_test": false,
+      "exists": null,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "Function",
+      "id": "src/todo/store.py::TodoStore.mark_done",
+      "short_label": "mark_done",
+      "detail": "TodoStore.mark_done",
+      "done": null,
+      "is_test": false,
+      "exists": null,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "Function",
+      "id": "src/todo/util.py::debug_dump",
+      "short_label": "debug_dump",
+      "detail": "debug_dump",
+      "done": null,
+      "is_test": false,
+      "exists": null,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "Function",
+      "id": "src/todo/validation.py::validate_title",
+      "short_label": "validate_title",
+      "detail": "validate_title",
+      "done": null,
+      "is_test": false,
+      "exists": null,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "Function",
+      "id": "tests/conftest.py::pytest_configure",
+      "short_label": "pytest_configure",
+      "detail": "pytest_configure",
+      "done": null,
+      "is_test": false,
+      "exists": null,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "Function",
+      "id": "tests/test_create.py::test_blank_title_is_rejected",
+      "short_label": "test_blank_title_is_rejected",
+      "detail": "test_blank_title_is_rejected",
+      "done": null,
+      "is_test": true,
+      "exists": null,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "Function",
+      "id": "tests/test_create.py::test_create_todo_appears_in_list",
+      "short_label": "test_create_todo_appears_in_list",
+      "detail": "test_create_todo_appears_in_list",
+      "done": null,
+      "is_test": true,
+      "exists": null,
+      "priority": null,
+      "feature": null
+    },
+    {
+      "label": "Requirement",
+      "id": "001-todo-api/FR-001",
+      "short_label": "FR-001",
+      "detail": "System MUST let a user create a todo with a title of 1–200 characters [US1]",
+      "done": null,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": "001-todo-api"
+    },
+    {
+      "label": "Requirement",
+      "id": "001-todo-api/FR-002",
+      "short_label": "FR-002",
+      "detail": "System MUST reject an empty or whitespace-only title with a clear error [US1]",
+      "done": null,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": "001-todo-api"
+    },
+    {
+      "label": "Requirement",
+      "id": "001-todo-api/FR-003",
+      "short_label": "FR-003",
+      "detail": "Users MUST be able to mark a todo as done [US2]",
+      "done": null,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": "001-todo-api"
+    },
+    {
+      "label": "Requirement",
+      "id": "001-todo-api/FR-004",
+      "short_label": "FR-004",
+      "detail": "Users MUST be able to list only open todos [US2]",
+      "done": null,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": "001-todo-api"
+    },
+    {
+      "label": "Requirement",
+      "id": "001-todo-api/FR-005",
+      "short_label": "FR-005",
+      "detail": "System MUST export all todos as CSV with a header row [US3]",
+      "done": null,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": "001-todo-api"
+    },
+    {
+      "label": "Requirement",
+      "id": "002-reminders/FR-001",
+      "short_label": "FR-001",
+      "detail": "Users MUST be able to set a due date on a todo [US1]",
+      "done": null,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": "002-reminders"
+    },
+    {
+      "label": "Requirement",
+      "id": "002-reminders/FR-002",
+      "short_label": "FR-002",
+      "detail": "System MUST send a reminder 24 hours before the due date [US1]",
+      "done": null,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": "002-reminders"
+    },
+    {
+      "label": "Story",
+      "id": "001-todo-api/US1",
+      "short_label": "US1",
+      "detail": "Capture a todo",
+      "done": null,
+      "is_test": null,
+      "exists": null,
+      "priority": "P1",
+      "feature": "001-todo-api"
+    },
+    {
+      "label": "Story",
+      "id": "001-todo-api/US2",
+      "short_label": "US2",
+      "detail": "Finish and review todos",
+      "done": null,
+      "is_test": null,
+      "exists": null,
+      "priority": "P2",
+      "feature": "001-todo-api"
+    },
+    {
+      "label": "Story",
+      "id": "001-todo-api/US3",
+      "short_label": "US3",
+      "detail": "Export the list",
+      "done": null,
+      "is_test": null,
+      "exists": null,
+      "priority": "P3",
+      "feature": "001-todo-api"
+    },
+    {
+      "label": "Story",
+      "id": "002-reminders/US1",
+      "short_label": "US1",
+      "detail": "Get reminded before a due date",
+      "done": null,
+      "is_test": null,
+      "exists": null,
+      "priority": "P1",
+      "feature": "002-reminders"
+    },
+    {
+      "label": "Task",
+      "id": "001-todo-api/T001",
+      "short_label": "T001",
+      "detail": "Create package skeleton in src/todo/__init__.py and usage notes in docs/usage.md",
+      "done": true,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": "001-todo-api"
+    },
+    {
+      "label": "Task",
+      "id": "001-todo-api/T002",
+      "short_label": "T002",
+      "detail": "Todo model and in-memory store in src/todo/store.py (FR-001)",
+      "done": true,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": "001-todo-api"
+    },
+    {
+      "label": "Task",
+      "id": "001-todo-api/T003",
+      "short_label": "T003",
+      "detail": "Title validation in src/todo/validation.py (FR-002)",
+      "done": true,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": "001-todo-api"
+    },
+    {
+      "label": "Task",
+      "id": "001-todo-api/T004",
+      "short_label": "T004",
+      "detail": "Tests for create and validation in tests/test_create.py (FR-001, FR-002)",
+      "done": true,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": "001-todo-api"
+    },
+    {
+      "label": "Task",
+      "id": "001-todo-api/T005",
+      "short_label": "T005",
+      "detail": "Mark done in src/todo/store.py (FR-003)",
+      "done": true,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": "001-todo-api"
+    },
+    {
+      "label": "Task",
+      "id": "001-todo-api/T006",
+      "short_label": "T006",
+      "detail": "Filter open todos in src/todo/store.py (FR-004), depends on T005",
+      "done": false,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": "001-todo-api"
+    },
+    {
+      "label": "Task",
+      "id": "001-todo-api/T007",
+      "short_label": "T007",
+      "detail": "CSV export in src/todo/export.py (FR-005)",
+      "done": true,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": "001-todo-api"
+    },
+    {
+      "label": "Task",
+      "id": "001-todo-api/T008",
+      "short_label": "T008",
+      "detail": "Tests for CSV export in tests/test_export.py (FR-005), depends on T007",
+      "done": false,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": "001-todo-api"
+    },
+    {
+      "label": "Task",
+      "id": "002-reminders/T001",
+      "short_label": "T001",
+      "detail": "Add due_date to Todo in src/todo/store.py (FR-001)",
+      "done": false,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": "002-reminders"
+    },
+    {
+      "label": "Task",
+      "id": "002-reminders/T002",
+      "short_label": "T002",
+      "detail": "Reminder scheduler in src/todo/reminders.py (FR-002), depends on T001",
+      "done": false,
+      "is_test": null,
+      "exists": null,
+      "priority": null,
+      "feature": "002-reminders"
+    }
+  ],
+  "edges": [
+    {
+      "source": "001-todo-api/FR-001",
+      "rel": "IN_FEATURE",
+      "target": "001-todo-api"
+    },
+    {
+      "source": "001-todo-api/FR-001",
+      "rel": "PART_OF",
+      "target": "001-todo-api/US1"
+    },
+    {
+      "source": "001-todo-api/FR-002",
+      "rel": "IN_FEATURE",
+      "target": "001-todo-api"
+    },
+    {
+      "source": "001-todo-api/FR-002",
+      "rel": "PART_OF",
+      "target": "001-todo-api/US1"
+    },
+    {
+      "source": "001-todo-api/FR-003",
+      "rel": "IN_FEATURE",
+      "target": "001-todo-api"
+    },
+    {
+      "source": "001-todo-api/FR-003",
+      "rel": "PART_OF",
+      "target": "001-todo-api/US2"
+    },
+    {
+      "source": "001-todo-api/FR-004",
+      "rel": "IN_FEATURE",
+      "target": "001-todo-api"
+    },
+    {
+      "source": "001-todo-api/FR-004",
+      "rel": "PART_OF",
+      "target": "001-todo-api/US2"
+    },
+    {
+      "source": "001-todo-api/FR-005",
+      "rel": "IN_FEATURE",
+      "target": "001-todo-api"
+    },
+    {
+      "source": "001-todo-api/FR-005",
+      "rel": "PART_OF",
+      "target": "001-todo-api/US3"
+    },
+    {
+      "source": "001-todo-api/SC-001",
+      "rel": "IN_FEATURE",
+      "target": "001-todo-api"
+    },
+    {
+      "source": "001-todo-api/SC-001",
+      "rel": "MEASURES",
+      "target": "001-todo-api/FR-001"
+    },
+    {
+      "source": "001-todo-api/SC-002",
+      "rel": "IN_FEATURE",
+      "target": "001-todo-api"
+    },
+    {
+      "source": "001-todo-api/SC-002",
+      "rel": "MEASURES",
+      "target": "001-todo-api/FR-002"
+    },
+    {
+      "source": "001-todo-api/T001",
+      "rel": "IN_FEATURE",
+      "target": "001-todo-api"
+    },
+    {
+      "source": "001-todo-api/T001",
+      "rel": "TOUCHES",
+      "target": "docs/usage.md"
+    },
+    {
+      "source": "001-todo-api/T001",
+      "rel": "TOUCHES",
+      "target": "src/todo/__init__.py"
+    },
+    {
+      "source": "001-todo-api/T002",
+      "rel": "FOR_STORY",
+      "target": "001-todo-api/US1"
+    },
+    {
+      "source": "001-todo-api/T002",
+      "rel": "IMPLEMENTS",
+      "target": "001-todo-api/FR-001"
+    },
+    {
+      "source": "001-todo-api/T002",
+      "rel": "IN_FEATURE",
+      "target": "001-todo-api"
+    },
+    {
+      "source": "001-todo-api/T002",
+      "rel": "TOUCHES",
+      "target": "src/todo/store.py"
+    },
+    {
+      "source": "001-todo-api/T003",
+      "rel": "FOR_STORY",
+      "target": "001-todo-api/US1"
+    },
+    {
+      "source": "001-todo-api/T003",
+      "rel": "IMPLEMENTS",
+      "target": "001-todo-api/FR-002"
+    },
+    {
+      "source": "001-todo-api/T003",
+      "rel": "IN_FEATURE",
+      "target": "001-todo-api"
+    },
+    {
+      "source": "001-todo-api/T003",
+      "rel": "TOUCHES",
+      "target": "src/todo/validation.py"
+    },
+    {
+      "source": "001-todo-api/T004",
+      "rel": "FOR_STORY",
+      "target": "001-todo-api/US1"
+    },
+    {
+      "source": "001-todo-api/T004",
+      "rel": "IMPLEMENTS",
+      "target": "001-todo-api/FR-001"
+    },
+    {
+      "source": "001-todo-api/T004",
+      "rel": "IMPLEMENTS",
+      "target": "001-todo-api/FR-002"
+    },
+    {
+      "source": "001-todo-api/T004",
+      "rel": "IN_FEATURE",
+      "target": "001-todo-api"
+    },
+    {
+      "source": "001-todo-api/T004",
+      "rel": "TOUCHES",
+      "target": "tests/test_create.py"
+    },
+    {
+      "source": "001-todo-api/T005",
+      "rel": "FOR_STORY",
+      "target": "001-todo-api/US2"
+    },
+    {
+      "source": "001-todo-api/T005",
+      "rel": "IMPLEMENTS",
+      "target": "001-todo-api/FR-003"
+    },
+    {
+      "source": "001-todo-api/T005",
+      "rel": "IN_FEATURE",
+      "target": "001-todo-api"
+    },
+    {
+      "source": "001-todo-api/T005",
+      "rel": "TOUCHES",
+      "target": "src/todo/store.py"
+    },
+    {
+      "source": "001-todo-api/T006",
+      "rel": "DEPENDS_ON",
+      "target": "001-todo-api/T005"
+    },
+    {
+      "source": "001-todo-api/T006",
+      "rel": "FOR_STORY",
+      "target": "001-todo-api/US2"
+    },
+    {
+      "source": "001-todo-api/T006",
+      "rel": "IMPLEMENTS",
+      "target": "001-todo-api/FR-004"
+    },
+    {
+      "source": "001-todo-api/T006",
+      "rel": "IN_FEATURE",
+      "target": "001-todo-api"
+    },
+    {
+      "source": "001-todo-api/T006",
+      "rel": "TOUCHES",
+      "target": "src/todo/store.py"
+    },
+    {
+      "source": "001-todo-api/T007",
+      "rel": "FOR_STORY",
+      "target": "001-todo-api/US3"
+    },
+    {
+      "source": "001-todo-api/T007",
+      "rel": "IMPLEMENTS",
+      "target": "001-todo-api/FR-005"
+    },
+    {
+      "source": "001-todo-api/T007",
+      "rel": "IN_FEATURE",
+      "target": "001-todo-api"
+    },
+    {
+      "source": "001-todo-api/T007",
+      "rel": "TOUCHES",
+      "target": "src/todo/export.py"
+    },
+    {
+      "source": "001-todo-api/T008",
+      "rel": "DEPENDS_ON",
+      "target": "001-todo-api/T007"
+    },
+    {
+      "source": "001-todo-api/T008",
+      "rel": "FOR_STORY",
+      "target": "001-todo-api/US3"
+    },
+    {
+      "source": "001-todo-api/T008",
+      "rel": "IMPLEMENTS",
+      "target": "001-todo-api/FR-005"
+    },
+    {
+      "source": "001-todo-api/T008",
+      "rel": "IN_FEATURE",
+      "target": "001-todo-api"
+    },
+    {
+      "source": "001-todo-api/T008",
+      "rel": "TOUCHES",
+      "target": "tests/test_export.py"
+    },
+    {
+      "source": "001-todo-api/US1",
+      "rel": "IN_FEATURE",
+      "target": "001-todo-api"
+    },
+    {
+      "source": "001-todo-api/US2",
+      "rel": "IN_FEATURE",
+      "target": "001-todo-api"
+    },
+    {
+      "source": "001-todo-api/US3",
+      "rel": "IN_FEATURE",
+      "target": "001-todo-api"
+    },
+    {
+      "source": "002-reminders/FR-001",
+      "rel": "IN_FEATURE",
+      "target": "002-reminders"
+    },
+    {
+      "source": "002-reminders/FR-001",
+      "rel": "PART_OF",
+      "target": "002-reminders/US1"
+    },
+    {
+      "source": "002-reminders/FR-002",
+      "rel": "IN_FEATURE",
+      "target": "002-reminders"
+    },
+    {
+      "source": "002-reminders/FR-002",
+      "rel": "PART_OF",
+      "target": "002-reminders/US1"
+    },
+    {
+      "source": "002-reminders/T001",
+      "rel": "FOR_STORY",
+      "target": "002-reminders/US1"
+    },
+    {
+      "source": "002-reminders/T001",
+      "rel": "IMPLEMENTS",
+      "target": "002-reminders/FR-001"
+    },
+    {
+      "source": "002-reminders/T001",
+      "rel": "IN_FEATURE",
+      "target": "002-reminders"
+    },
+    {
+      "source": "002-reminders/T001",
+      "rel": "TOUCHES",
+      "target": "src/todo/store.py"
+    },
+    {
+      "source": "002-reminders/T002",
+      "rel": "DEPENDS_ON",
+      "target": "002-reminders/T001"
+    },
+    {
+      "source": "002-reminders/T002",
+      "rel": "FOR_STORY",
+      "target": "002-reminders/US1"
+    },
+    {
+      "source": "002-reminders/T002",
+      "rel": "IMPLEMENTS",
+      "target": "002-reminders/FR-002"
+    },
+    {
+      "source": "002-reminders/T002",
+      "rel": "IN_FEATURE",
+      "target": "002-reminders"
+    },
+    {
+      "source": "002-reminders/T002",
+      "rel": "TOUCHES",
+      "target": "src/todo/reminders.py"
+    },
+    {
+      "source": "002-reminders/US1",
+      "rel": "IN_FEATURE",
+      "target": "002-reminders"
+    },
+    {
+      "source": "src/todo/export.py::export_csv",
+      "rel": "CALLS",
+      "target": "src/todo/store.py::TodoStore.all"
+    },
+    {
+      "source": "src/todo/export.py::export_csv",
+      "rel": "DEFINED_IN",
+      "target": "src/todo/export.py"
+    },
+    {
+      "source": "src/todo/export.py::export_csv",
+      "rel": "IMPLEMENTS",
+      "target": "001-todo-api/FR-005"
+    },
+    {
+      "source": "src/todo/store.py::TodoStore.__init__",
+      "rel": "DEFINED_IN",
+      "target": "src/todo/store.py"
+    },
+    {
+      "source": "src/todo/store.py::TodoStore.all",
+      "rel": "DEFINED_IN",
+      "target": "src/todo/store.py"
+    },
+    {
+      "source": "src/todo/store.py::TodoStore.create_todo",
+      "rel": "CALLS",
+      "target": "src/todo/validation.py::validate_title"
+    },
+    {
+      "source": "src/todo/store.py::TodoStore.create_todo",
+      "rel": "DEFINED_IN",
+      "target": "src/todo/store.py"
+    },
+    {
+      "source": "src/todo/store.py::TodoStore.create_todo",
+      "rel": "IMPLEMENTS",
+      "target": "001-todo-api/FR-001"
+    },
+    {
+      "source": "src/todo/store.py::TodoStore.mark_done",
+      "rel": "DEFINED_IN",
+      "target": "src/todo/store.py"
+    },
+    {
+      "source": "src/todo/store.py::TodoStore.mark_done",
+      "rel": "IMPLEMENTS",
+      "target": "001-todo-api/FR-003"
+    },
+    {
+      "source": "src/todo/util.py::debug_dump",
+      "rel": "CALLS",
+      "target": "src/todo/store.py::TodoStore.all"
+    },
+    {
+      "source": "src/todo/util.py::debug_dump",
+      "rel": "DEFINED_IN",
+      "target": "src/todo/util.py"
+    },
+    {
+      "source": "src/todo/validation.py::validate_title",
+      "rel": "DEFINED_IN",
+      "target": "src/todo/validation.py"
+    },
+    {
+      "source": "src/todo/validation.py::validate_title",
+      "rel": "IMPLEMENTS",
+      "target": "001-todo-api/FR-002"
+    },
+    {
+      "source": "tests/conftest.py::pytest_configure",
+      "rel": "DEFINED_IN",
+      "target": "tests/conftest.py"
+    },
+    {
+      "source": "tests/test_create.py::test_blank_title_is_rejected",
+      "rel": "CALLS",
+      "target": "src/todo/store.py::TodoStore.create_todo"
+    },
+    {
+      "source": "tests/test_create.py::test_blank_title_is_rejected",
+      "rel": "DEFINED_IN",
+      "target": "tests/test_create.py"
+    },
+    {
+      "source": "tests/test_create.py::test_blank_title_is_rejected",
+      "rel": "VERIFIES",
+      "target": "001-todo-api/FR-002"
+    },
+    {
+      "source": "tests/test_create.py::test_create_todo_appears_in_list",
+      "rel": "CALLS",
+      "target": "src/todo/store.py::TodoStore.all"
+    },
+    {
+      "source": "tests/test_create.py::test_create_todo_appears_in_list",
+      "rel": "CALLS",
+      "target": "src/todo/store.py::TodoStore.create_todo"
+    },
+    {
+      "source": "tests/test_create.py::test_create_todo_appears_in_list",
+      "rel": "DEFINED_IN",
+      "target": "tests/test_create.py"
+    },
+    {
+      "source": "tests/test_create.py::test_create_todo_appears_in_list",
+      "rel": "VERIFIES",
+      "target": "001-todo-api/FR-001"
+    }
+  ],
+  "status": [
+    {
+      "feature": "001-todo-api",
+      "requirements": 5,
+      "implemented": 4,
+      "verified": 2,
+      "tasks": 8,
+      "tasks_done": 6,
+      "implemented_pct": 80,
+      "verified_pct": 40
+    },
+    {
+      "feature": "002-reminders",
+      "requirements": 2,
+      "implemented": 0,
+      "verified": 0,
+      "tasks": 2,
+      "tasks_done": 0,
+      "implemented_pct": 0,
+      "verified_pct": 0
+    }
+  ],
+  "gaps": {
+    "unimplemented_requirements": [
+      {
+        "id": "001-todo-api/FR-004",
+        "text": "Users MUST be able to list only open todos [US2]"
+      },
+      {
+        "id": "002-reminders/FR-001",
+        "text": "Users MUST be able to set a due date on a todo [US1]"
+      },
+      {
+        "id": "002-reminders/FR-002",
+        "text": "System MUST send a reminder 24 hours before the due date [US1]"
+      }
+    ],
+    "implemented_but_untested": [
+      {
+        "id": "001-todo-api/FR-003",
+        "text": "Users MUST be able to mark a todo as done [US2]"
+      },
+      {
+        "id": "001-todo-api/FR-005",
+        "text": "System MUST export all todos as CSV with a header row [US3]"
+      }
+    ],
+    "requirements_without_tasks": [],
+    "done_tasks_with_missing_files": [
+      {
+        "task": "001-todo-api/T001",
+        "text": "Create package skeleton in src/todo/__init__.py and usage notes in docs/usage.md",
+        "missing": [
+          "docs/usage.md"
+        ]
+      }
+    ],
+    "blocked_tasks": [
+      {
+        "task": "002-reminders/T002",
+        "waiting_on": [
+          "002-reminders/T001"
+        ]
+      }
+    ],
+    "untraced_functions": [
+      {
+        "id": "src/todo/util.py::debug_dump"
+      }
+    ]
+  }
+}

@@ -44,8 +44,8 @@
 ## Phase 6: User Story 5 - Explore the graph visually (Priority: P3)
 
 - [x] T024 [US5] HTML view via relate.viz in src/specgraph/cli.py (FR-011)
-- [ ] T025 [US5] Browser explorer on Relate WASM that loads graph.rl or the demo in web/index.html (FR-012)
-- [ ] T026 [US5] Deploy web/ to GitHub Pages as the judge demo link in .github/workflows/pages.yml (FR-012), depends on T025
+- [x] T025 [US5] Browser explorer on Relate WASM that loads graph.rl or the demo in web/index.html (FR-012)
+- [x] T026 [US5] Deploy web/ to GitHub Pages as the judge demo link in .github/workflows/pages.yml (FR-012), depends on T025
 
 ## Phase 7: Polish & Submission
 
